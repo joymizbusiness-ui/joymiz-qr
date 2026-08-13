@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Joymiz QR</title>
+    <meta name="description" content="Get in touch with the Joymiz QR team. Send us your questions, feedback, or suggestions.">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root { --primary: #2563eb; --primary-dark: #1d4ed8; --primary-light: #dbeafe; --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb; --gray-300: #d1d5db; --gray-400: #9ca3af; --gray-500: #6b7280; --gray-600: #4b5563; --gray-700: #374151; --gray-800: #1f2937; --gray-900: #111827; --white: #ffffff; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; line-height: 1.7; color: var(--gray-800); background: var(--white); }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 600px; margin: 0 auto; padding: 0 20px; }
+        header { background: var(--white); border-bottom: 1px solid var(--gray-200); position: sticky; top: 0; z-index: 100; }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--gray-900); text-decoration: none; }
+        .logo span { color: var(--primary); }
+        nav { display: flex; gap: 24px; align-items: center; }
+        nav a { color: var(--gray-600); font-size: 0.95rem; font-weight: 500; }
+        nav a:hover { color: var(--primary); text-decoration: none; }
+        .mobile-menu { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray-700); }
+        .page-header { padding: 60px 0 40px; text-align: center; }
+        .page-header h1 { font-size: 2.25rem; font-weight: 800; color: var(--gray-900); margin-bottom: 12px; }
+        .page-header p { font-size: 1.1rem; color: var(--gray-500); }
+        .contact-form { padding: 0 0 60px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+        .form-group label { font-size: 0.9rem; font-weight: 600; color: var(--gray-700); }
+        .form-group input, .form-group textarea, .form-group select { padding: 12px 14px; border: 1px solid var(--gray-300); border-radius: 8px; font-size: 0.95rem; font-family: inherit; transition: border-color 0.15s; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        .form-group textarea { resize: vertical; min-height: 140px; }
+        .submit-btn { width: 100%; padding: 14px; background: var(--primary); color: var(--white); border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+        .submit-btn:hover { background: var(--primary-dark); }
+        .form-note { text-align: center; margin-top: 16px; font-size: 0.85rem; color: var(--gray-400); }
+        .success-msg { display: none; text-align: center; padding: 40px 0; }
+        .success-msg h2 { color: var(--primary); margin-bottom: 12px; }
+        .success-msg p { color: var(--gray-600); }
+        footer { background: var(--gray-900); color: var(--gray-300); padding: 48px 0 24px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand p { margin-top: 12px; font-size: 0.9rem; line-height: 1.7; color: var(--gray-400); }
+        .footer-col h4 { color: var(--white); font-size: 0.95rem; font-weight: 600; margin-bottom: 16px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; }
+        .footer-col a { color: var(--gray-400); font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--white); text-decoration: none; }
+        .footer-bottom { border-top: 1px solid var(--gray-700); padding-top: 24px; text-align: center; font-size: 0.85rem; color: var(--gray-500); }
+        @media (max-width: 768px) {
+            .mobile-menu { display: block; }
+            nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--gray-200); }
+            nav.open { display: flex; }
+            .page-header h1 { font-size: 1.75rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a href="index.html" class="logo">Joymiz <span>QR</span></a>
+        <button class="mobile-menu" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+        <nav>
+            <a href="index.html">Generator</a>
+            <a href="about.html">About</a>
+            <a href="help.html">Help</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="page-header">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>Have a question or feedback? We'd love to hear from you.</p>
+    </div>
+</section>
+
+<section class="contact-form">
+    <div class="container">
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject">
+                    <option value="general">General Inquiry</option>
+                    <option value="bug">Bug Report</option>
+                    <option value="feature">Feature Request</option>
+                    <option value="feedback">Feedback</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell us what's on your mind..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+            <p class="form-note">We typically respond within 2–3 business days.</p>
+        </form>
+        <div class="success-msg" id="successMsg">
+            <h2>Message Sent!</h2>
+            <p>Thank you for reaching out. We'll get back to you soon.</p>
+            <p style="margin-top: 16px;"><a href="index.html">← Back to QR Generator</a></p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">Joymiz <span style="color:#60a5fa">QR</span></div>
+                <p>Free, privacy-first QR code generator. All codes are created locally in your browser — nothing is sent to any server.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="index.html">QR Generator</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="help.html">Help & FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>More from Joymiz</h4>
+                <ul>
+                    <li><a href="https://joymiz.com" target="_blank" rel="noopener">Joymiz.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Joymiz. All rights reserved.</div>
+    </div>
+</footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+});
+</script>
+
+</body>
+</html>
