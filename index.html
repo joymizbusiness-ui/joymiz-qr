@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joymiz QR - Free QR Code Generator | Create Custom QR Codes Instantly</title>
+    <meta name="description" content="Free QR code generator. Create custom QR codes for URLs, text, WiFi, email, phone, and SMS. No sign-up required. Download as PNG or SVG.">
+    <meta name="keywords" content="QR code generator, free QR code, QR code maker, custom QR code">
+    <meta property="og:title" content="Joymiz QR - Free QR Code Generator">
+    <meta property="og:description" content="Create custom QR codes instantly. No sign-up required.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://joymiz.com/products/joymiz-qr/">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root { --primary: #2563eb; --primary-dark: #1d4ed8; --primary-light: #dbeafe; --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb; --gray-300: #d1d5db; --gray-400: #9ca3af; --gray-500: #6b7280; --gray-600: #4b5563; --gray-700: #374151; --gray-800: #1f2937; --gray-900: #111827; --white: #ffffff; --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06); --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06); --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05); --radius: 8px; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; line-height: 1.6; color: var(--gray-800); background: var(--white); }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header */
+        header { background: var(--white); border-bottom: 1px solid var(--gray-200); position: sticky; top: 0; z-index: 100; }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--gray-900); }
+        .logo span { color: var(--primary); }
+        nav { display: flex; gap: 24px; align-items: center; }
+        nav a { color: var(--gray-600); font-size: 0.95rem; font-weight: 500; }
+        nav a:hover { color: var(--primary); text-decoration: none; }
+        .mobile-menu { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray-700); }
+
+        /* Hero */
+        .hero { text-align: center; padding: 60px 0 40px; }
+        .hero h1 { font-size: 2.5rem; font-weight: 800; color: var(--gray-900); margin-bottom: 16px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; color: var(--gray-500); max-width: 600px; margin: 0 auto; }
+
+        /* Generator */
+        .generator { background: var(--white); border: 1px solid var(--gray-200); border-radius: 12px; padding: 32px; box-shadow: var(--shadow-lg); max-width: 900px; margin: 0 auto 60px; }
+        .generator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .generator-controls { display: flex; flex-direction: column; gap: 20px; }
+
+        /* Type Selector */
+        .type-selector { display: flex; flex-wrap: wrap; gap: 8px; }
+        .type-btn { padding: 8px 16px; border: 2px solid var(--gray-200); border-radius: var(--radius); background: var(--white); cursor: pointer; font-size: 0.9rem; font-weight: 500; color: var(--gray-600); transition: all 0.15s; }
+        .type-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .type-btn.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary); font-weight: 600; }
+
+        /* Form */
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 0.875rem; font-weight: 600; color: var(--gray-700); }
+        .form-group input, .form-group textarea, .form-group select { padding: 10px 14px; border: 1px solid var(--gray-300); border-radius: var(--radius); font-size: 0.95rem; font-family: inherit; transition: border-color 0.15s; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .input-fields { display: none; }
+        .input-fields.active { display: flex; flex-direction: column; gap: 16px; }
+
+        /* Customization */
+        .customize-section { border-top: 1px solid var(--gray-200); padding-top: 20px; }
+        .customize-section h3 { font-size: 1rem; font-weight: 600; color: var(--gray-700); margin-bottom: 12px; }
+        .color-row { display: flex; gap: 16px; align-items: center; }
+        .color-group { display: flex; align-items: center; gap: 8px; }
+        .color-group label { font-size: 0.85rem; color: var(--gray-600); }
+        .color-group input[type="color"] { width: 40px; height: 36px; border: 1px solid var(--gray-300); border-radius: 6px; cursor: pointer; padding: 2px; }
+        .size-group { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+        .size-group label { font-size: 0.85rem; color: var(--gray-600); }
+        .size-group input[type="range"] { flex: 1; accent-color: var(--primary); }
+        .size-group span { font-size: 0.85rem; color: var(--gray-500); min-width: 40px; }
+
+        /* Preview */
+        .preview-section { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+        .qr-preview { width: 280px; height: 280px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--gray-200); border-radius: 12px; background: var(--gray-50); }
+        .qr-preview canvas, .qr-preview img { border-radius: 4px; }
+        .preview-placeholder { color: var(--gray-400); font-size: 0.9rem; text-align: center; }
+        .download-btns { display: flex; gap: 12px; width: 100%; }
+        .btn { padding: 12px 24px; border-radius: var(--radius); font-size: 0.95rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary { background: var(--primary); color: var(--white); flex: 1; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: var(--gray-100); color: var(--gray-700); border: 1px solid var(--gray-300); flex: 1; }
+        .btn-secondary:hover { background: var(--gray-200); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Footer */
+        footer { background: var(--gray-900); color: var(--gray-300); padding: 48px 0 24px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand p { margin-top: 12px; font-size: 0.9rem; line-height: 1.7; color: var(--gray-400); }
+        .footer-col h4 { color: var(--white); font-size: 0.95rem; font-weight: 600; margin-bottom: 16px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; }
+        .footer-col a { color: var(--gray-400); font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--white); text-decoration: none; }
+        .footer-bottom { border-top: 1px solid var(--gray-700); padding-top: 24px; text-align: center; font-size: 0.85rem; color: var(--gray-500); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu { display: block; }
+            nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--gray-200); box-shadow: var(--shadow-md); }
+            nav.open { display: flex; }
+            .hero h1 { font-size: 1.75rem; }
+            .hero p { font-size: 1rem; }
+            .generator-grid { grid-template-columns: 1fr; }
+            .qr-preview { width: 220px; height: 220px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .generator { padding: 20px; }
+            .type-btn { padding: 6px 12px; font-size: 0.8rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a href="index.html" class="logo">Joymiz <span>QR</span></a>
+        <button class="mobile-menu" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+        <nav>
+            <a href="index.html">Generator</a>
+            <a href="about.html">About</a>
+            <a href="help.html">Help</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Free QR Code Generator</h1>
+        <p>Create custom QR codes instantly. No sign-up required.</p>
+    </div>
+</section>
+
+<section class="generator">
+    <div class="generator-grid">
+        <div class="generator-controls">
+            <div class="form-group">
+                <label>QR Code Type</label>
+                <div class="type-selector">
+                    <button class="type-btn active" data-type="url">URL</button>
+                    <button class="type-btn" data-type="text">Text</button>
+                    <button class="type-btn" data-type="wifi">WiFi</button>
+                    <button class="type-btn" data-type="email">Email</button>
+                    <button class="type-btn" data-type="phone">Phone</button>
+                    <button class="type-btn" data-type="sms">SMS</button>
+                </div>
+            </div>
+
+            <!-- URL -->
+            <div class="input-fields active" id="fields-url">
+                <div class="form-group">
+                    <label for="url-input">URL</label>
+                    <input type="url" id="url-input" placeholder="https://example.com" value="https://joymiz.com">
+                </div>
+            </div>
+
+            <!-- Text -->
+            <div class="input-fields" id="fields-text">
+                <div class="form-group">
+                    <label for="text-input">Text</label>
+                    <textarea id="text-input" placeholder="Enter any text here...">Hello from Joymiz QR!</textarea>
+                </div>
+            </div>
+
+            <!-- WiFi -->
+            <div class="input-fields" id="fields-wifi">
+                <div class="form-group">
+                    <label for="wifi-ssid">Network Name (SSID)</label>
+                    <input type="text" id="wifi-ssid" placeholder="MyWiFiNetwork">
+                </div>
+                <div class="form-group">
+                    <label for="wifi-pass">Password</label>
+                    <input type="text" id="wifi-pass" placeholder="Password123">
+                </div>
+                <div class="form-group">
+                    <label for="wifi-enc">Encryption</label>
+                    <select id="wifi-enc">
+                        <option value="WPA">WPA/WPA2</option>
+                        <option value="WEP">WEP</option>
+                        <option value="nopass">None</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="input-fields" id="fields-email">
+                <div class="form-group">
+                    <label for="email-to">Email Address</label>
+                    <input type="email" id="email-to" placeholder="hello@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="email-subject">Subject</label>
+                    <input type="text" id="email-subject" placeholder="Subject line">
+                </div>
+                <div class="form-group">
+                    <label for="email-body">Body</label>
+                    <textarea id="email-body" placeholder="Email body text"></textarea>
+                </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="input-fields" id="fields-phone">
+                <div class="form-group">
+                    <label for="phone-input">Phone Number</label>
+                    <input type="tel" id="phone-input" placeholder="+1234567890">
+                </div>
+            </div>
+
+            <!-- SMS -->
+            <div class="input-fields" id="fields-sms">
+                <div class="form-group">
+                    <label for="sms-phone">Phone Number</label>
+                    <input type="tel" id="sms-phone" placeholder="+1234567890">
+                </div>
+                <div class="form-group">
+                    <label for="sms-msg">Message</label>
+                    <textarea id="sms-msg" placeholder="SMS message text"></textarea>
+                </div>
+            </div>
+
+            <div class="customize-section">
+                <h3>Customize</h3>
+                <div class="color-row">
+                    <div class="color-group">
+                        <label>Foreground</label>
+                        <input type="color" id="fg-color" value="#000000">
+                    </div>
+                    <div class="color-group">
+                        <label>Background</label>
+                        <input type="color" id="bg-color" value="#ffffff">
+                    </div>
+                </div>
+                <div class="size-group">
+                    <label>Size</label>
+                    <input type="range" id="qr-size" min="128" max="512" value="280">
+                    <span id="size-label">280px</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-section">
+            <div class="qr-preview" id="qr-output">
+                <p class="preview-placeholder">Your QR code will appear here</p>
+            </div>
+            <div class="download-btns">
+                <button class="btn btn-primary" id="download-png" disabled>Download PNG</button>
+                <button class="btn btn-secondary" id="download-svg" disabled>Download SVG</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">Joymiz <span style="color:#60a5fa">QR</span></div>
+                <p>Free, privacy-first QR code generator. All codes are created locally in your browser — nothing is sent to any server.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="index.html">QR Generator</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="help.html">Help & FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>More from Joymiz</h4>
+                <ul>
+                    <li><a href="https://joymiz.com" target="_blank" rel="noopener">Joymiz.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Joymiz. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+(function() {
+    let currentType = 'url';
+    let qrInstance = null;
+    const qrOutput = document.getElementById('qr-output');
+    const btnPng = document.getElementById('download-png');
+    const btnSvg = document.getElementById('download-svg');
+    const sizeSlider = document.getElementById('qr-size');
+    const sizeLabel = document.getElementById('size-label');
+
+    function getPayload() {
+        switch (currentType) {
+            case 'url':
+                return document.getElementById('url-input').value.trim();
+            case 'text':
+                return document.getElementById('text-input').value.trim();
+            case 'wifi': {
+                const ssid = document.getElementById('wifi-ssid').value.trim();
+                const pass = document.getElementById('wifi-pass').value.trim();
+                const enc = document.getElementById('wifi-enc').value;
+                if (!ssid) return '';
+                return 'WIFI:T:' + enc + ';S:' + ssid + ';P:' + pass + ';;';
+            }
+            case 'email': {
+                const to = document.getElementById('email-to').value.trim();
+                if (!to) return '';
+                const subj = encodeURIComponent(document.getElementById('email-subject').value.trim());
+                const body = encodeURIComponent(document.getElementById('email-body').value.trim());
+                return 'mailto:' + to + '?subject=' + subj + '&body=' + body;
+            }
+            case 'phone': {
+                const num = document.getElementById('phone-input').value.trim();
+                return num ? 'tel:' + num : '';
+            }
+            case 'sms': {
+                const num = document.getElementById('sms-phone').value.trim();
+                const msg = encodeURIComponent(document.getElementById('sms-msg').value.trim());
+                return num ? 'smsto:' + num + '?body=' + msg : '';
+            }
+        }
+        return '';
+    }
+
+    function generate() {
+        const payload = getPayload();
+        const size = parseInt(sizeSlider.value);
+        const fg = document.getElementById('fg-color').value;
+        const bg = document.getElementById('bg-color').value;
+
+        qrOutput.innerHTML = '';
+        qrOutput.style.width = size + 'px';
+        qrOutput.style.height = size + 'px';
+
+        if (!payload) {
+            qrOutput.innerHTML = '<p class="preview-placeholder">Enter content above to generate</p>';
+            btnPng.disabled = true;
+            btnSvg.disabled = true;
+            qrInstance = null;
+            return;
+        }
+
+        try {
+            qrInstance = new QRCode(qrOutput, {
+                text: payload,
+                width: size,
+                height: size,
+                colorDark: fg,
+                colorLight: bg,
+                correctLevel: QRCode.CorrectLevel.M
+            });
+            btnPng.disabled = false;
+            btnSvg.disabled = false;
+        } catch (e) {
+            qrOutput.innerHTML = '<p class="preview-placeholder">Invalid input for QR code</p>';
+            btnPng.disabled = true;
+            btnSvg.disabled = true;
+        }
+    }
+
+    function downloadPNG() {
+        const canvas = qrOutput.querySelector('canvas');
+        if (!canvas) return;
+        const link = document.createElement('a');
+        link.download = 'joymiz-qr.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+
+    function downloadSVG() {
+        const payload = getPayload();
+        if (!payload) return;
+        const size = parseInt(sizeSlider.value);
+        const fg = document.getElementById('fg-color').value;
+        const bg = document.getElementById('bg-color').value;
+
+        const canvas = qrOutput.querySelector('canvas');
+        if (!canvas) return;
+        const imgData = canvas.toDataURL('image/png');
+
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+            '<rect width="100%" height="100%" fill="' + bg + '"/>' +
+            '<image href="' + imgData + '" width="' + size + '" height="' + size + '"/></svg>';
+
+        const blob = new Blob([svg], { type: 'image/svg+xml' });
+        const link = document.createElement('a');
+        link.download = 'joymiz-qr.svg';
+        link.href = URL.createObjectURL(blob);
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    // Type selector
+    document.querySelectorAll('.type-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelector('.type-btn.active').classList.remove('active');
+            btn.classList.add('active');
+            currentType = btn.dataset.type;
+            document.querySelectorAll('.input-fields').forEach(function(f) { f.classList.remove('active'); });
+            document.getElementById('fields-' + currentType).classList.add('active');
+            generate();
+        });
+    });
+
+    // Listen to all inputs
+    document.querySelectorAll('input, textarea, select').forEach(function(el) {
+        el.addEventListener('input', generate);
+    });
+
+    sizeSlider.addEventListener('input', function() {
+        sizeLabel.textContent = sizeSlider.value + 'px';
+        generate();
+    });
+
+    document.getElementById('fg-color').addEventListener('input', generate);
+    document.getElementById('bg-color').addEventListener('input', generate);
+
+    btnPng.addEventListener('click', downloadPNG);
+    btnSvg.addEventListener('click', downloadSVG);
+
+    // Generate on load
+    generate();
+})();
+</script>
+
+</body>
+</html>
